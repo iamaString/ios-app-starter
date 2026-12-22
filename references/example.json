@@ -1,0 +1,33 @@
+{
+  "project_name": "LeafLog",
+  "bundle_id": "com.example.leaflog",
+  "stack": "swiftui",
+  "pods": false,
+  "keyboard": false,
+  "alamofire": false,
+  "documents": ["privacy", "terms"],
+  "document_language": "zh-Hans",
+  "languages": ["zh-Hans", "en"],
+  "appearance": "selectable",
+  "devices": "iphone",
+  "minimum_ios": "17.0",
+  "icons": ["leaf", "bookmark"],
+  "content": {
+    "zh-Hans": {
+      "name": "叶间",
+      "about": "为阳台园艺爱好者整理常见植物的养护要点。",
+      "tabs": [
+        {"title": "植物", "items": [["薄荷", "放在光线充足的位置。摘取嫩梢可以促进分枝。"], ["绿萝", "选择明亮的散射光，避免夏季中午的强烈直射光。"]]},
+        {"title": "养护", "items": [["浇水前", "先摸一摸盆土表面，再结合植物习性和天气判断是否需要浇水。"]]}
+      ]
+    },
+    "en": {
+      "name": "Leaf Log",
+      "about": "A care guide for balcony gardeners.",
+      "tabs": [
+        {"title": "Plants", "items": [["Mint", "Give mint plenty of light. Pinch the tips to encourage branching."], ["Pothos", "Choose bright, indirect light away from harsh midday sun."]]},
+        {"title": "Care", "items": [["Before watering", "Feel the soil surface and consider the weather and the needs of your plant."]]}
+      ]
+    }
+  }
+}

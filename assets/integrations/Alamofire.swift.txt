@@ -1,0 +1,9 @@
+import Foundation
+import Alamofire
+
+enum HTTPClient {
+    static func get(_ url: URL) async throws -> Data {
+        guard url.scheme?.lowercased() == "https" else { throw URLError(.unsupportedURL) }
+        return try await AF.request(url).validate(statusCode: 200..<300).serializingData().value
+    }
+}
