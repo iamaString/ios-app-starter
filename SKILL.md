@@ -1,20 +1,21 @@
 ---
 name: ios-app-starter
-description: "Guide a beginner through building a new native iOS app. Trigger on 我想做一个iOS App, 我想做一个 iOS 应用, 从零搭建苹果手机应用, 新建 SwiftUI/Objective-C 工程, or I want to make an iOS app. Ask one explained choice at a time, then create and verify an Xcode project with independent navigation stacks, animated tab bars, appearance, localization, optional CocoaPods and Markdown policy drafts. Use for new apps and explicit scaffolding requests. Skip for isolated changes to an existing app, troubleshooting, general iOS advice, and web or cross-platform projects."
+description: "Guide a beginner through building a new native iOS app. Trigger on 我想做一个iOS App, 我想做一个 iOS 应用, 从零搭建苹果手机应用, 新建 SwiftUI/Objective-C 工程, or I want to make an iOS app. Ask one unanswered setup question at a time and wait for each reply. Skip questions only when the user explicitly requests it. Confirm the choices before generating and verifying an Xcode project with independent navigation stacks, animated tab bars, appearance, localization, optional CocoaPods and Markdown policy drafts. Use for new apps and explicit scaffolding requests. Skip for isolated changes to an existing app, troubleshooting, general iOS advice, and web or cross-platform projects."
 ---
 
 # iOS App Starter
 
 用用户的语言交流。你负责把日常描述变成可运行的工程。让用户选择产品行为，代码、文件路径和命令由你处理。
 
-## 第一次回应
+## 创建前必须逐项询问
 
-先读 [分步向导](references/interview.md)。收到“我想做一个iOS App”时立即展示第一个尚未回答的问题。没有用途就先问用户想解决的问题，再根据用途起名。已有明确需求就复用，尤其不能把工作区里其他应用的名字、域名或设置当作新项目的答案。
+新建 App 或搭建工程时，先读[分步向导](references/interview.md)。从第一个尚未回答的适用问题开始，每次只问一项，收到用户的实际回答后再继续。用途已清楚而名称未定时，先给三个名称供选择。仅安装、阅读、评审技能或演示单个问题时，不启动完整向导。
 
-- 优先使用当前客户端的单选提问工具，例如 `request_user_input_async` 或 `request_user_input`。每次只发一个问题。将简短说明放入每个选项，工具没有说明字段时写在选项文本内。没有交互工具时展示同样的编号选项，让用户回复数字或自由输入。
-- 异步工具发出后，等待实际回答再进入下一步。没有回复、工具已返回、预选项和等待超时均不代表用户同意。一次只保留一个待答问题。跨轮记住已选值和下一个问题。用户直接给出多项选择时一次记录，允许返回、重选、取消、只要建议或全部采用推荐值。
-- 用户要求直接生成时跳过不必要的提问。只对缺少产品用途、目标位置冲突等真正阻塞的事项追问。默认值见向导。不要在技能安装、阅读、评审或演示单个问题时启动完整流程。
-- 在用户明确要实现前，不运行脚本、不安装工具、不改动已有工程。用户在现有工程里要新建 App 时，使用独立新目录。若意图是修改现有应用，不要套用生成器覆盖它。
+- **答案来源**　只记录用户为本项目明确给出或确认的选择。用户一次给出多项就一起记录，不重复问。AI 提议的暂名、技术方案、旧草稿、示例配置和已有工程中的值都不能自动算作用户的答案。
+- **跳过条件**　只有用户明确要求跳过提问或明确委托代选，才能在指定范围内使用推荐值。“创建 App”“直接帮我做”“开始生成”“使用这个 Skill 在项目目录中创建一个 App”均不能免除未回答的问题。“请推荐”只要求给出建议，仍需等用户选择。
+- **等待回答**　优先用 `request_user_input_async` 或 `request_user_input`，每次只发一个问题，选项附简短说明。没有交互工具时用编号列表。始终只保留一个待答问题。工具返回、预选项、超时或沉默均不算回答。跨轮保留进度，允许返回、重选和取消。
+- **生成前检查**　逐项核对选择的来源，有缺项就继续问。按向导第 10 步汇总并等待确认，除非用户明确豁免该步骤。在此之前不得写入生成配置、运行生成器、安装项目依赖、创建或修改工程，也不得先在临时目录生成。
+- 新建 App 使用独立新目录。修改现有应用时不要用生成器覆盖它。用户只要方案时，不生成工程。
 
 ## 创建
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "iOS App Starter"
   short_description: "Build a native iOS app with guided setup"
-  default_prompt: "Use $ios-app-starter to guide me through creating a native iOS app."
+  default_prompt: "Use $ios-app-starter to ask me one setup question at a time and confirm my choices before creating a native iOS app."

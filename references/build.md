@@ -2,7 +2,7 @@
 
 ## 输入约定
 
-使用 [example.json](example.json) 作为完整输入样本，先在技能目录外复制并替换内容。不要把示例编号、文案或个人信息带入其他项目。Python 3.9 或更高版本即可生成，构建需要 macOS、可用的 Xcode 和合适的 iOS Simulator。语言和部署版本必须由当前 SDK 支持。
+为用户创建工程前，先完成[分步向导](interview.md)的问答和最终确认。仅按用户明确授权的范围免问。此后再参考 [example.json](example.json) 的结构，在技能目录外写入本项目配置。不要把示例编号、文案或个人信息带入其他项目。Python 3.9 或更高版本即可生成，构建需要 macOS、可用的 Xcode 和合适的 iOS Simulator。语言和部署版本必须由当前 SDK 支持。
 
 | 字段 | 值与用途 |
 | --- | --- |

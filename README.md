@@ -24,7 +24,14 @@ A Codex skill for building native iOS apps with SwiftUI, Swift + UIKit or Object
 | Swift + UIKit | 想细致控制列表、布局、手势和页面切换 |
 | Objective-C + UIKit | 团队习惯用 OC，或有现成的 OC 代码需要复用 |
 
-支持交互式提问的客户端会显示可点击的选项，其他客户端会显示编号列表。可以自己填答案、返回修改，也可以说“其余按推荐”。如果没有自动触发，用 `$ios-app-starter 我想做一个iOS App` 指定这个 Skill。
+支持交互式提问的客户端会显示可点击的选项，其他客户端会显示编号列表。你可以自由填写、一次给出多项答案或返回修改。如果没有自动触发，用 `$ios-app-starter 我想做一个iOS App` 指定这个 Skill。
+
+默认每次只问一项，答完后会汇总给你确认。“直接创建 App”也会进入向导。只有你明确要求跳过或委托代选时，才会省略相应问题。
+
+- “技术栈请推荐”会先给建议，等你选定。
+- “技术栈不用问，其他逐项问我”只允许代选技术栈。
+- “其余都按推荐”会填好剩余选项，等你确认后生成。
+- “跳过所有提问，直接生成”会同时省去最后确认，前提是用途明确、配置可用且目录无冲突。
 
 ## 安装到 Codex
 
@@ -81,7 +88,7 @@ Install the full repository in `~/.agents/skills/ios-app-starter` using the Git 
 
 > $ios-app-starter Build an iPhone app for balcony gardeners. Let me browse plant care tips in English and Chinese, with a choice of light or dark mode.
 
-The assistant guides you through naming, Bundle ID, language, UI framework, dependencies, devices and optional policy drafts. Click an option if your client supports it, or reply with a number. The generator writes a new Xcode project and refuses to overwrite existing directories.
+The assistant asks one question at a time about naming, the UI framework, Bundle ID and other setup choices. It waits for each reply and confirms the summary before generating files. “Build it now” still starts the interview. To delegate a choice, say “Choose the UI framework for me.” To skip the entire interview and final confirmation, say “Skip all questions and generate the project using recommended settings.” The generator writes a new Xcode project and refuses to overwrite existing directories.
 
 Python 3.9+ is enough to generate files. Use macOS and Xcode to build and run the app. CocoaPods is optional. Run `python3 -B scripts/smoke_test.py` to check the generator offline. The [example configuration](references/example.json) and [build guide](references/build.md) cover customization and simulator tests.
 
